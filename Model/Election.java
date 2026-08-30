@@ -33,6 +33,7 @@ public class Election {
     }
 
     void showCandidatesList() {
+        System.out.println("\n*** Candidates List ***");
         for (Candidate c : candidatesList) {
             System.out.printf("%s : %s\n", c.getId(), c.getName());
         }
@@ -54,6 +55,9 @@ public class Election {
 
     void addVoter(Voter v) {
         this.voterList.add(v);
+    }
+    void addCandidate(Candidate c) {
+        this.candidatesList.add(c);
     }
 
     void addBallot(Ballot b) {
@@ -113,7 +117,7 @@ public class Election {
             if (count >= duplicate_pattern_threshold) {
                 duplicatedPattern.add(voteList);
             } else {
-                acceptedTempVotes.add(vote);
+                acceptedTempVotes.add(vote) ;
             }
         }
     }

@@ -4,11 +4,14 @@ public class Candidate {
     String id;
     String name;
     int score;
+    Election e;
 
-    public Candidate (String id, String name, int score) {
+    public Candidate (String id, String name, Election e) {
         this.id = id;
         this.name = name;
         score = 0;
+        this.e = e;
+        this.e.addCandidate(this);
     }
 
     String getId() {

@@ -1,15 +1,26 @@
 package Model;
 
-public class Officer extends User {
+import Model.Election.Status;
+
+public class Officer {
+    String id;
+    String title;
     Election e;
 
-    public Officer(String id, String name, Election e) {
-        super(id, name, e);
+    public Officer(String id, String title, Election e) {
+        this.id = id;
+        this.title = title;
+        this.e = e;
     }
 
     public void setElectionStatus(Election.Status s) {
         e.setStatus(s);
+    }
+
+    public void closeElection() {
+        e.setStatus(Status.CLOSE);
         e.checkDuplicatePatterns();
+        e.sumTempVotes();
     }
 
     public void allowPattern(Boolean b) {

@@ -4,17 +4,11 @@ import java.util.Scanner;
 
 public class ConsoleView {
     Scanner sc = new Scanner(System.in);
-
-    
-    public void initateMenu() {
-        System.out.println("""
-            There's no on-going election. Please create elective (Press Enter).
-        """);
-    }
     
     public void showMenuRole() {
         System.out.println("""
-            *** Election Menu ***
+            \n*** Election Menu ***
+            Please select your role
             [1] Officer
             [2] Voter
             [3] Exit
@@ -32,7 +26,7 @@ public class ConsoleView {
 
     public void showMenuOfficer() {
         System.out.println("""
-                *** Officer Menu ***
+                \n*** Officer Menu ***
                 Please Select your action
                 [1] Close Election 
                 [2] Check Duplicate Pattern
