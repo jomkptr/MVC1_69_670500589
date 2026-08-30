@@ -22,4 +22,8 @@ public class Candidate {
     void addScore(int n) {
         this.score += n;
     }
+
+    int getScore() {
+        return this.score;
+    }
 }

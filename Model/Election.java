@@ -57,6 +57,25 @@ public class Election {
                 getCandiateById(votes[i]).addScore(ranking_points[i]);
             }
         }
+        System.out.println("Temporary Score");
+        for (Candidate c : candidatesList) {
+            System.out.printf("%s=%d\n",c.getId(), c.getScore());
+        }
+    }
+
+    void sumDupVotes() {
+        for (List<String> votes : duplicatedPattern) {
+            for (int i = 0; i < votes.size(); i++) {
+                getCandiateById(votes.get(i)).addScore(ranking_points[i]);
+            }
+        }
+    }
+
+    void showElectionResult() {
+        System.out.println("Final Score");
+        for (Candidate c : candidatesList) {
+            System.out.printf("%s=%d\n",c.getId(), c.getScore());
+        }
     }
 
     void checkDuplicatePatterns() {

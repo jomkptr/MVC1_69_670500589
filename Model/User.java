@@ -11,7 +11,7 @@ public class User {
         this.e = e;
     }
 
-    void viewCandidatesList() {
-        e.showCandidatesList();
+    void viewElectionResult() {
+        e.showElectionResult();
     }
 }

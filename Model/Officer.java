@@ -11,5 +11,13 @@ public class Officer extends User {
         e.setStatus(s);
         e.checkDuplicatePatterns();
     }
+
+    void allowPattern(Boolean b) {
+        e.sumDupVotes();
+    }
+
+    void electionSummary() {
+        e.showElectionResult();
+    }
     
 }
