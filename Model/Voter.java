@@ -11,7 +11,7 @@ public class Voter extends User {
         this.status = true;
     }
 
-    void elect(String ballotId, String[] votes) {
+    public void elect(String ballotId, String voterId, String[] votes) {
         if (e.status == Status.OPEN) {
             if (this.status) {
                 // check duplicated votes
@@ -20,7 +20,7 @@ public class Voter extends User {
                         if (votes[i].equals(votes[j])) System.out.println("You cannot vote the same person. Please try again.");
                     }
                 }
-                Ballot b = new Ballot(ballotId, ballotId, votes);
+                Ballot b = new Ballot(ballotId, voterId, votes);
                 e.addBallot(b);
                 this.status = false;
             }
@@ -28,5 +28,17 @@ public class Voter extends User {
             else {System.out.println("You cannot vote more.");}
         }
         else {System.out.println("The Election is now Closed.");}
+    }
+
+    String getId() {
+        return this.id;
+    }
+
+    public void viewElectionSummary() {
+        e.showElectionResult();
+    }
+
+    public void viewCandidatesList() {
+        e.showCandidatesList();
     }
 }

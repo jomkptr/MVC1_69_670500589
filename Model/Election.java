@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class Election {
 
-    enum Status {
+    public enum Status {
         CLOSE, OPEN
     }
 
@@ -17,8 +17,9 @@ public class Election {
     Status status;
     int[] ranking_points = {3, 2, 1};
     int duplicate_pattern_threshold = 3;
-    ArrayList<Candidate> candidatesList;
-    ArrayList<Ballot> allBallot;
+    List<Candidate> candidatesList;
+    List<Ballot> allBallot;
+    List<Voter> voterList;
     List<List<String>> duplicatedPattern;
     List<String[]> acceptedTempVotes;
 
@@ -28,6 +29,7 @@ public class Election {
         status = Status.OPEN;
         this.candidatesList = new ArrayList<>();
         this.allBallot = new ArrayList<>();
+        this.voterList = new ArrayList<>();
     }
 
     void showCandidatesList() {
@@ -43,11 +45,26 @@ public class Election {
         return null;
     }
 
+    public Voter getVoterById(String id) {
+        for (Voter voter : this.voterList) {
+            if (voter.getId().equals(id)) return voter;
+        }
+        return null;
+    }
+
+    void addVoter(Voter v) {
+        this.voterList.add(v);
+    }
+
     void addBallot(Ballot b) {
         this.allBallot.add(b);
     }
 
-    void setStatus(Status s) {
+    public Status getStatus() {
+        return this.status;
+    }
+
+    public void setStatus(Status s) {
         this.status = s;
     }
 

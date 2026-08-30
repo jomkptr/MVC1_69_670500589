@@ -7,16 +7,16 @@ public class Officer extends User {
         super(id, name, e);
     }
 
-    void setElectionStatus(Election.Status s) {
+    public void setElectionStatus(Election.Status s) {
         e.setStatus(s);
         e.checkDuplicatePatterns();
     }
 
-    void allowPattern(Boolean b) {
-        e.sumDupVotes();
+    public void allowPattern(Boolean b) {
+        if (b == true) e.sumDupVotes();
     }
 
-    void electionSummary() {
+    public void viewElectionSummary() {
         e.showElectionResult();
     }
     
